@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ✅ السطر السحري لحل مشكلة الخطأ 153 في يوتيوب -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>فيديو العمل</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    padding: 20px;
+  }
+  h1 { margin-bottom: 30px; font-size: 2rem; text-align: center; }
+
+  .video-btn {
+    background: #ff4757;
+    color: #fff;
+    border: none;
+    padding: 18px 45px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(255, 71, 87, 0.4);
+  }
+  .video-btn:hover {
+    background: #ff6b81;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(255, 71, 87, 0.6);
+  }
+  .video-btn:active { transform: translateY(0); }
+
+  .play-icon {
+    width: 0; height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 14px solid #fff;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+  }
+  .modal.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+
+  .modal-content iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: -50px;
+    left: 0;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+    z-index: 10;
+  }
+  .close-btn:hover { background: rgba(255,255,255,0.35); }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 1.4rem; }
+    .video-btn { padding: 15px 30px; font-size: 1rem; }
+    .close-btn { top: 10px; left: 10px; }
+  }
+</style>
+</head>
+<body>
+
+  <h1>شاهد فيديو العمل</h1>
+
+  <button class="video-btn" id="openVideo">
+    <span class="play-icon"></span>
+    مشاهدة الفيديو
+  </button>
+
+  <div class="modal" id="videoModal">
+    <div class="modal-content">
+      <button class="close-btn" id="closeVideo">&times;</button>
+      
+      <!-- ✅ رابط يوتيوب هنا (تمت إضافة origin لضمان التشغيل المحلي) -->
+      <iframe id="myVideo"
+        src=""
+        data-src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&origin=https://www.youtube.com"
+        title="فيديو العمل"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+      
+    </div>
+  </div>
+
+<script>
+  const modal = document.getElementById('videoModal');
+  const iframe = document.getElementById('myVideo');
+  const openBtn = document.getElementById('openVideo');
+  const closeBtn = document.getElementById('closeVideo');
+
+  // فتح: نضع رابط الفيديو (مع autoplay) داخل iframe
+  openBtn.addEventListener('click', () => {
+    iframe.src = iframe.dataset.src;
+    modal.classList.add('active');
+  });
+
+  // إغلاق: نفرّغ الرابط لإيقاف الفيديو
+  function closeVideo() {
+    modal.classList.remove('active');
+    iframe.src = '';
+  }
+
+  closeBtn.addEventListener('click', closeVideo);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeVideo();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeVideo();
+  });
+</script>
+
+</body>
+</html>
