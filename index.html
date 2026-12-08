@@ -1,168 +1,152 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- ✅ السطر السحري لحل مشكلة الخطأ 153 في يوتيوب -->
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>فيديو العمل</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: linear-gradient(135deg, #1e3c72, #2a5298);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    padding: 20px;
-  }
-  h1 { margin-bottom: 30px; font-size: 2rem; text-align: center; }
-
-  .video-btn {
-    background: #ff4757;
-    color: #fff;
-    border: none;
-    padding: 18px 45px;
-    font-size: 1.2rem;
-    border-radius: 50px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: all 0.3s ease;
-    box-shadow: 0 8px 20px rgba(255, 71, 87, 0.4);
-  }
-  .video-btn:hover {
-    background: #ff6b81;
-    transform: translateY(-3px);
-    box-shadow: 0 12px 25px rgba(255, 71, 87, 0.6);
-  }
-  .video-btn:active { transform: translateY(0); }
-
-  .play-icon {
-    width: 0; height: 0;
-    border-top: 8px solid transparent;
-    border-bottom: 8px solid transparent;
-    border-right: 14px solid #fff;
-  }
-
-  .modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.85);
-    z-index: 1000;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    animation: fadeIn 0.3s ease;
-  }
-  .modal.active { display: flex; }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  .modal-content {
-    position: relative;
-    width: 100%;
-    max-width: 900px;
-    aspect-ratio: 16 / 9;
-    background: #000;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-  }
-
-  .modal-content iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
-  }
-
-  .close-btn {
-    position: absolute;
-    top: -50px;
-    left: 0;
-    background: rgba(255,255,255,0.15);
-    color: #fff;
-    border: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    font-size: 1.5rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.3s;
-    z-index: 10;
-  }
-  .close-btn:hover { background: rgba(255,255,255,0.35); }
-
-  @media (max-width: 600px) {
-    h1 { font-size: 1.4rem; }
-    .video-btn { padding: 15px 30px; font-size: 1rem; }
-    .close-btn { top: 10px; left: 10px; }
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الفيديوهات</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            margin: 0;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        header h1 {
+            margin: 0;
+            color: #38bdf8;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .video-card {
+            background-color: #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+        video {
+            width: 100%;
+            height: 200px;
+            background-color: #000;
+            object-fit: cover;
+        }
+        .card-body {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+        .video-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin: 0;
+        }
+        .download-btn {
+            display: inline-block;
+            text-align: center;
+            background-color: #0284c7;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        .download-btn:hover {
+            background-color: #0369a1;
+        }
+    </style>
 </head>
 <body>
 
-  <h1>شاهد فيديو العمل</h1>
+    <header>
+        <h1>مكتبة الفيديوهات</h1>
+        <p>شاهد المقاطع أو حمّلها مباشرة على جهازك</p>
+    </header>
 
-  <button class="video-btn" id="openVideo">
-    <span class="play-icon"></span>
-    مشاهدة الفيديو
-  </button>
-
-  <div class="modal" id="videoModal">
-    <div class="modal-content">
-      <button class="close-btn" id="closeVideo">&times;</button>
-      
-      <!-- ✅ رابط يوتيوب هنا (تمت إضافة origin لضمان التشغيل المحلي) -->
-      <iframe id="myVideo"
-        src=""
-        data-src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&origin=https://www.youtube.com"
-        title="فيديو العمل"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen>
-      </iframe>
-      
+    <div class="gallery" id="videoGallery">
+        <!-- سيتم توليد بطاقات الفيديو هنا تلقائياً -->
     </div>
-  </div>
 
-<script>
-  const modal = document.getElementById('videoModal');
-  const iframe = document.getElementById('myVideo');
-  const openBtn = document.getElementById('openVideo');
-  const closeBtn = document.getElementById('closeVideo');
+    <script>
+        // قائمة الفيديوهات الخاصة بك (عدّل الروابط والعناوين هنا بسهولة)
+        const videos = [
+            {
+                title: "مقطع تجريبي 1 - طبيعة",
+                url: "videos/video1.mp4",
+                fileName: "nature-video.mp4"
+            },
+            {
+                title: "مقطع تجريبي 2 - تقنية",
+                url: "videos/video2.mp4",
+                fileName: "tech-video.mp4"
+            }
+        ];
 
-  // فتح: نضع رابط الفيديو (مع autoplay) داخل iframe
-  openBtn.addEventListener('click', () => {
-    iframe.src = iframe.dataset.src;
-    modal.classList.add('active');
-  });
+        const gallery = document.getElementById("videoGallery");
 
-  // إغلاق: نفرّغ الرابط لإيقاف الفيديو
-  function closeVideo() {
-    modal.classList.remove('active');
-    iframe.src = '';
-  }
+        videos.forEach(video => {
+            const card = document.createElement("div");
+            card.className = "video-card";
 
-  closeBtn.addEventListener('click', closeVideo);
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeVideo();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeVideo();
-  });
-</script>
+            card.innerHTML = `
+                <video controls preload="metadata">
+                    <source src="${video.url}" type="video/mp4">
+                    متصفحك لا يدعم تشغيل الفيديو.
+                </video>
+                <div class="card-body">
+                    <h3 class="video-title">${video.title}</h3>
+                    <button class="download-btn" onclick="downloadVideo('${video.url}', '${video.fileName}')">
+                        ⬇ تحميل الفيديو
+                    </button>
+                </div>
+            `;
+            gallery.appendChild(card);
+        });
+
+        // دالة لإجبار المتصفح على تحميل الفيديو بدلاً من فتحه في تبويب جديد
+        async function downloadVideo(url, fileName) {
+            try {
+                const response = await fetch(url);
+                const blob = await response.blob();
+                const blobUrl = window.URL.createObjectURL(blob);
+                
+                const a = document.createElement("a");
+                a.href = blobUrl;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(blobUrl);
+            } catch (error) {
+                // خطة بديلة إذا كان الملف محلياً أو من سيرفر خارجي يمنع fetch
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = fileName;
+                a.target = "_blank";
+                a.click();
+            }
+        }
+    </script>
 
 </body>
 </html>
